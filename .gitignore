@@ -4,3 +4,11 @@ __pycache__/
 .streamlit/secrets.toml
 .env
 .DS_Store
+testenv/
+venv/
+__pycache__/
+.streamlit/secrets.toml
+testenv/
+venv/
+__pycache__/
+.streamlit/secrets.toml
