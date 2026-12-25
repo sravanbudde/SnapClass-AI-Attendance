@@ -2,23 +2,28 @@
 
 A Streamlit app that marks classroom attendance using face recognition or voice identification.
 
+**Live app:** https://snapclass-ai-attendance-faster.streamlit.app/  
+**Landing page:** https://snap-class-ai-landing-page.vercel.app/
+
 ## Features
 
 **Teachers**
 - Register and log in (passwords hashed with bcrypt)
 - Create subjects and share them by link or QR code
-- Mark attendance from classroom photos or a voice recording
-- View attendance records
+- Mark attendance from several classroom photos (camera or upload) or a voice recording
+- Review results, then save or discard them
+- View present and total counts for each class session
 
 **Students**
 - Log in with Face ID, or register a new profile
 - Optionally enroll a voice sample for voice attendance
-- Join or leave subjects and view attendance
+- Join subjects by code or QR link, or unenroll
+- View total and attended classes per subject
 
 ## How It Works
 
-- **Face:** dlib produces a 128-dimensional embedding for each detected face. An SVM suggests the closest student, and the match is accepted only if the embedding distance is 0.6 or less.
-- **Voice:** the recording is split on silence, each segment is embedded with Resemblyzer and compared with enrolled voices (similarity threshold 0.65).
+- **Face:** dlib produces a 128-dimensional embedding for each detected face. A linear SVM suggests the closest student, and the match is accepted only if the embedding distance is 0.6 or less.
+- **Voice:** the recording is split on silence, each segment is embedded with Resemblyzer and compared with enrolled voices (similarity threshold 0.65). Segments under half a second are skipped.
 
 ## Tech Stack
 
@@ -39,8 +44,8 @@ src/
 ## Setup
 
 ```bash
-git clone https://github.com/sravanbudde/<repository-name>.git
-cd <repository-name>
+git clone https://github.com/sravanbudde/SnapClass-AI-Attendance.git
+cd SnapClass-AI-Attendance
 python -m venv .venv
 source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
@@ -75,11 +80,9 @@ streamlit run app.py
 
 The QR/share link uses a fixed domain. Change `app_domain` in `src/components/dialog_share_subject.py` to your own deployment.
 
-## Limitations
+## Privacy
 
-- No liveness detection, so a photo of a student could be accepted.
-- Recognition accuracy has not been formally measured.
-- Face and voice data are sensitive. Use this only with the consent of those enrolled.
+Face and voice data are sensitive. Use this only with the consent of those enrolled.
 
 ## Author
 
